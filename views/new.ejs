@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<main class="container">
+  <div class="form-card">
+    <h1>New Post</h1>
+    <form action="/posts" method="POST" enctype="multipart/form-data">
+
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input type="text" id="title" name="title" placeholder="Your post title…" required autofocus>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" placeholder="e.g. Tech, Life, Travel…">
+      </div>
+
+      <div class="form-group">
+        <label for="image">Cover Image</label>
+        <input type="file" id="image" name="image" accept="image/*" class="file-input">
+        <small>JPG, PNG, GIF or WebP — max 20MB</small>
+      </div>
+
+      <div class="form-group">
+        <label for="content">Content *</label>
+        <textarea id="content" name="content" placeholder="Write your post here…" required></textarea>
+      </div>
+
+      <div class="form-actions">
+        <a href="/" class="btn-cancel">Cancel</a>
+        <button type="submit" class="btn-publish">Publish →</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

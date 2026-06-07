@@ -1,0 +1,84 @@
+<%- include('partials/header') %>
+
+<main class="container">
+
+  <!-- Category filter bar -->
+  <% if (categories && categories.length > 0) { %>
+  <div class="category-bar">
+    <a href="/" class="tag <%= !category ? 'active' : '' %>">All</a>
+    <% categories.forEach(cat => { %>
+      <a href="/?category=<%= encodeURIComponent(cat) %>" class="tag <%= category === cat ? 'active' : '' %>"><%= cat %></a>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <!-- Search result info -->
+  <% if (q) { %>
+    <p class="search-info">
+      <strong><%= totalPosts %></strong> result<%= totalPosts !== 1 ? 's' : '' %> for &ldquo;<%= q %>&rdquo;
+      <a href="/" class="clear-search">✕ Clear</a>
+    </p>
+  <% } %>
+
+  <!-- Empty state -->
+  <% if (posts.length === 0) { %>
+    <div class="empty-state">
+      <span class="empty-icon">✦</span>
+      <h2><%= q ? 'No posts found' : 'No posts yet' %></h2>
+      <p><%= q ? 'Try a different search term.' : 'Be the first to write something!' %></p>
+      <% if (!q) { %><a href="/new" class="btn-new">Write your first post</a><% } %>
+    </div>
+  <% } else { %>
+
+  <!-- Posts grid -->
+  <div class="posts-grid">
+    <% posts.forEach(post => { %>
+      <article class="card">
+        <div class="card-img-wrap">
+          <% if (post.image) { %>
+            <a href="/posts/<%= post.id %>">
+              <img src="<%= post.image %>" alt="<%= post.title %>" class="card-img">
+            </a>
+          <% } else { %>
+            <span class="card-img-placeholder">✦</span>
+          <% } %>
+        </div>
+        <div class="card-body">
+          <% if (post.category) { %>
+            <span class="badge"><%= post.category %></span>
+          <% } %>
+          <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+          <p class="excerpt"><%= post.content.substring(0, 140) %><%= post.content.length > 140 ? '…' : '' %></p>
+          <div class="card-footer">
+            <small class="date">📅 <%= post.date %></small>
+            <div class="card-actions">
+              <a href="/posts/<%= post.id %>/edit" class="btn-edit">Edit</a>
+              <form action="/posts/<%= post.id %>/delete" method="POST">
+                <button type="submit" class="btn-delete">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+
+  <!-- Pagination -->
+  <% if (totalPages > 1) { %>
+  <nav class="pagination" aria-label="Pagination">
+    <% if (currentPage > 1) { %>
+      <a href="?page=<%= currentPage - 1 %>&q=<%= q %>&category=<%= category %>" class="page-btn">← Prev</a>
+    <% } %>
+    <% for (let i = 1; i <= totalPages; i++) { %>
+      <a href="?page=<%= i %>&q=<%= q %>&category=<%= category %>" class="page-btn <%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+    <% } %>
+    <% if (currentPage < totalPages) { %>
+      <a href="?page=<%= currentPage + 1 %>&q=<%= q %>&category=<%= category %>" class="page-btn">Next →</a>
+    <% } %>
+  </nav>
+  <% } %>
+
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

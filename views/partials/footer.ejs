@@ -1,0 +1,58 @@
+  <footer>
+    <p>© <%= new Date().getFullYear() %> My Blog &mdash; Built with Express &amp; EJS</p>
+  </footer>
+
+  <!-- Delete confirm modal -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal">
+      <h3>Delete Post?</h3>
+      <p>This action cannot be undone. The post will be permanently removed.</p>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" id="modal-cancel-btn">Cancel</button>
+        <button class="btn-modal-confirm" id="modal-confirm-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Auto-dismiss flash messages
+    setTimeout(() => {
+      document.querySelectorAll('.flash').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 400);
+      });
+    }, 3500);
+
+    // Custom delete confirmation modal
+    let pendingDeleteForm = null;
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.btn-delete');
+      if (!btn) return;
+      e.preventDefault();
+      pendingDeleteForm = btn.closest('form');
+      document.getElementById('delete-modal').classList.add('open');
+    });
+
+    document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+      document.getElementById('delete-modal').classList.remove('open');
+      pendingDeleteForm = null;
+    });
+
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      if (pendingDeleteForm) {
+        pendingDeleteForm.submit();
+      }
+    });
+
+    // Close modal on overlay click
+    document.getElementById('delete-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) {
+        e.currentTarget.classList.remove('open');
+        pendingDeleteForm = null;
+      }
+    });
+  </script>
+</body>
+</html>

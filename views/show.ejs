@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<main class="container">
+  <article class="post-detail">
+    <a href="/" class="back-link">← Back to posts</a>
+
+    <% if (post.category) { %>
+      <span class="badge badge-lg"><%= post.category %></span>
+    <% } %>
+
+    <h1 class="post-title"><%= post.title %></h1>
+    <p class="post-meta">📅 <%= post.date %><% if (post.updatedAt) { %> &middot; ✏️ Edited<% } %></p>
+
+    <% if (post.image) { %>
+      <img src="<%= post.image %>" alt="<%= post.title %>" class="post-hero-img">
+    <% } %>
+
+    <div class="post-content">
+      <%- post.content.replace(/\n/g, '<br>') %>
+    </div>
+
+    <div class="post-actions">
+      <a href="/posts/<%= post.id %>/edit" class="btn-edit btn-lg">✏️ Edit</a>
+      <form action="/posts/<%= post.id %>/delete" method="POST">
+        <button type="submit" class="btn-delete btn-lg">🗑️ Delete</button>
+      </form>
+    </div>
+  </article>
+</main>
+
+<%- include('partials/footer') %>

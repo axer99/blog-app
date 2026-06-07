@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <meta name="description" content="A modern personal blog — share your thoughts, stories, and ideas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-brand">✦ <span>My Blog</span></a>
+    <form class="search-form" action="/" method="GET">
+      <input type="text" name="q" placeholder="Search posts…" value="<%= typeof q !== 'undefined' ? q : '' %>">
+      <button type="submit">🔍</button>
+    </form>
+    <a href="/new" class="btn-new" id="nav-new-post">+ New Post</a>
+  </nav>
+
+  <% if (locals.success && success.length > 0) { %>
+    <div class="flash flash-success">✓ <%= success[0] %></div>
+  <% } %>
+  <% if (locals.error && error.length > 0) { %>
+    <div class="flash flash-error">⚠ <%= error[0] %></div>
+  <% } %>
